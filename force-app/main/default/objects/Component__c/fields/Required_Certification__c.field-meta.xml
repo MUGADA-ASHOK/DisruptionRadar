@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Required_Certification__c</fullName>
+    <label>Required Certification</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>None</fullName>
+                <default>true</default>
+                <label>None</label>
+            </value>
+            <value>
+                <fullName>ISO 9001</fullName>
+                <default>false</default>
+                <label>ISO 9001</label>
+            </value>
+            <value>
+                <fullName>IATF 16949</fullName>
+                <default>false</default>
+                <label>IATF 16949</label>
+            </value>
+            <value>
+                <fullName>ISO 14001</fullName>
+                <default>false</default>
+                <label>ISO 14001</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

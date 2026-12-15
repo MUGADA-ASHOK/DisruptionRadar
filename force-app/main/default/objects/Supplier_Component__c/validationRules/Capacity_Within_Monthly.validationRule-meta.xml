@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Capacity_Within_Monthly</fullName>
+    <active>true</active>
+    <errorConditionFormula>Available_Capacity__c &gt; Monthly_Capacity__c</errorConditionFormula>
+    <errorMessage>Available capacity cannot exceed monthly capacity</errorMessage>
+</ValidationRule>

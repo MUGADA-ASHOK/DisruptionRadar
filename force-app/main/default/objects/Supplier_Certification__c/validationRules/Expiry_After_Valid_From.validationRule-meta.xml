@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Expiry_After_Valid_From</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(NOT(ISBLANK(Valid_From__c)), Expiry_Date__c &lt; Valid_From__c)</errorConditionFormula>
+    <errorMessage>Expiry date cannot be before the valid-from date</errorMessage>
+</ValidationRule>

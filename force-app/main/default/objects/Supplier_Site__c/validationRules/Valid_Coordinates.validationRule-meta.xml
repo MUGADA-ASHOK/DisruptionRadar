@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Valid_Coordinates</fullName>
+    <active>true</active>
+    <errorConditionFormula>OR(ABS(Latitude__c) &gt; 90, ABS(Longitude__c) &gt; 180)</errorConditionFormula>
+    <errorMessage>Latitude must be -90 to 90 and longitude -180 to 180</errorMessage>
+</ValidationRule>

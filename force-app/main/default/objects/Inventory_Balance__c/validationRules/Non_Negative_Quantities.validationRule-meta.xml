@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Non_Negative_Quantities</fullName>
+    <active>true</active>
+    <errorConditionFormula>OR(Available_Qty__c &lt; 0, Reserved_Qty__c &lt; 0)</errorConditionFormula>
+    <errorMessage>Quantities cannot be negative</errorMessage>
+</ValidationRule>
