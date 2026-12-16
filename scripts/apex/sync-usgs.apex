@@ -1,0 +1,1 @@
+System.debug(JSON.serializePretty(UsgsIngestionService.syncNow()));
