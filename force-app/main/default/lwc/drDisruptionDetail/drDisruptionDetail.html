@@ -1,0 +1,44 @@
+<template>
+    <div class="dr-page">
+        <lightning-button variant="base" label="Back to monitoring" icon-name="utility:back" onclick={handleBack}></lightning-button>
+        <h1 class="dr-title">Disruption Details</h1>
+
+        <div class="dr-panel">
+            <div class="dr-panel-title">Event</div>
+            <lightning-record-view-form record-id={recordId} object-api-name="Disruption_Event__c">
+                <div class="slds-grid slds-wrap">
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2"><lightning-output-field field-name="Name"></lightning-output-field></div>
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2"><lightning-output-field field-name="Event_Type__c"></lightning-output-field></div>
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2"><lightning-output-field field-name="Severity__c"></lightning-output-field></div>
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2"><lightning-output-field field-name="Magnitude__c"></lightning-output-field></div>
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2"><lightning-output-field field-name="Latitude__c"></lightning-output-field></div>
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2"><lightning-output-field field-name="Longitude__c"></lightning-output-field></div>
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2"><lightning-output-field field-name="Event_Time__c"></lightning-output-field></div>
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2"><lightning-output-field field-name="Source__c"></lightning-output-field></div>
+                    <div class="slds-col slds-size_1-of-1"><lightning-output-field field-name="Location_Description__c"></lightning-output-field></div>
+                    <div class="slds-col slds-size_1-of-1"><lightning-output-field field-name="Source_URL__c"></lightning-output-field></div>
+                    <div class="slds-col slds-size_1-of-1"><lightning-output-field field-name="External_Id__c"></lightning-output-field></div>
+                </div>
+            </lightning-record-view-form>
+        </div>
+
+        <div class="dr-panel">
+            <div class="dr-panel-title">Lifecycle: {currentStatus}</div>
+            <template lwc:if={hasTransitions}>
+                <template for:each={transitions} for:item="next">
+                    <lightning-button key={next} label={next} data-status={next}
+                        onclick={handleTransition} class="slds-m-right_small"></lightning-button>
+                </template>
+            </template>
+            <template lwc:else>
+                <p class="dr-subtitle">No further status changes are allowed from this state.</p>
+            </template>
+            <p class="dr-subtitle slds-m-top_small">Status rules are enforced on the server, not in this page.</p>
+        </div>
+
+        <div class="dr-panel">
+            <div class="dr-panel-title">Supplier exposure and business impact</div>
+            <p class="dr-subtitle">These panels are built in Phase 5 and Phase 6. Nothing is calculated yet.</p>
+        </div>
+    </div>
+</template>

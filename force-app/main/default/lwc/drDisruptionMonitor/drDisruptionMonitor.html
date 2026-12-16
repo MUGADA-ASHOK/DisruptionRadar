@@ -1,0 +1,68 @@
+<template>
+    <div class="dr-page">
+        <div class="dr-header">
+            <div>
+                <h1 class="dr-title">Disruption Monitoring</h1>
+                <p class="dr-subtitle">Latest {rowCount} events. Magnitude threshold is set in DR Config.</p>
+            </div>
+            <div class="dr-actions">
+                <lightning-button lwc:if={canRunIntegrations} label="Sync USGS now" icon-name="utility:sync"
+                    onclick={handleSync} disabled={syncing}></lightning-button>
+                <lightning-button variant="brand" label="New Disruption" icon-name="utility:add"
+                    onclick={openCreate} class="slds-m-left_small"></lightning-button>
+            </div>
+        </div>
+
+        <div class="dr-cards">
+            <div class="dr-card"><div class="dr-card-label">Total shown</div><div class="dr-card-value">{rowCount}</div></div>
+            <div class="dr-card"><div class="dr-card-label">New</div><div class="dr-card-value">{newCount}</div></div>
+            <div class="dr-card"><div class="dr-card-label">Active</div><div class="dr-card-value">{activeCount}</div></div>
+            <div class="dr-card"><div class="dr-card-label">High / Critical</div><div class="dr-card-value dr-danger">{highCount}</div></div>
+        </div>
+
+        <div class="dr-filters">
+            <lightning-input type="search" label="Search" variant="label-hidden" placeholder="Search name or location"
+                onchange={handleSearch}></lightning-input>
+            <lightning-combobox label="Severity" variant="label-hidden" value={severity}
+                options={severityOptions} onchange={handleSeverity}></lightning-combobox>
+            <lightning-combobox label="Status" variant="label-hidden" value={status}
+                options={statusOptions} onchange={handleStatus}></lightning-combobox>
+            <lightning-button-icon icon-name="utility:refresh" alternative-text="Refresh" onclick={loadData}></lightning-button-icon>
+        </div>
+
+        <div class="dr-table">
+            <template lwc:if={isLoading}>
+                <div class="dr-state"><lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner></div>
+            </template>
+            <template lwc:elseif={errorMessage}>
+                <div class="dr-state dr-error">
+                    <lightning-icon icon-name="utility:error" size="small"></lightning-icon>
+                    <p>{errorMessage}</p>
+                    <lightning-button label="Try again" onclick={loadData}></lightning-button>
+                </div>
+            </template>
+            <template lwc:elseif={isEmpty}>
+                <div class="dr-state">
+                    <lightning-icon icon-name="utility:info" size="small"></lightning-icon>
+                    <p>No disruptions match your filters.</p>
+                </div>
+            </template>
+            <template lwc:else>
+                <lightning-datatable key-field="Id" data={rows} columns={columns}
+                    hide-checkbox-column onrowaction={handleRowAction}></lightning-datatable>
+            </template>
+        </div>
+    </div>
+
+    <template lwc:if={showCreate}>
+        <section role="dialog" class="slds-modal slds-fade-in-open slds-modal_medium">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header"><h2 class="slds-text-heading_medium">New Disruption</h2></header>
+                <div class="slds-modal__content slds-p-around_medium">
+                    <c-dr-manual-disruption-form oncreated={handleCreated} oncancel={closeCreate}></c-dr-manual-disruption-form>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

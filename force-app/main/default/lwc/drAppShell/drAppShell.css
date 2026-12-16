@@ -1,0 +1,15 @@
+.dr-shell { display: flex; min-height: calc(100vh - 7rem); background: #f4f6fa; }
+.dr-sidebar { width: 15rem; flex-shrink: 0; background: #0b1f3a; color: #fff; padding: 1rem 0; }
+.dr-brand { font-size: 1.1rem; font-weight: 700; padding: 0.25rem 1.25rem 1rem; letter-spacing: 0.02em; }
+.dr-nav { list-style: none; margin: 0; padding: 0; }
+.dr-nav-btn { display: flex; justify-content: space-between; align-items: center; width: 100%; background: none;
+    border: none; border-left: 3px solid transparent; color: #c9d4e6; padding: 0.65rem 1.25rem; text-align: left; cursor: pointer; font-size: 0.85rem; }
+.dr-nav-btn:hover:not(:disabled) { background: #14315a; color: #fff; }
+.dr-active { background: #14315a; border-left-color: #4db6ff; color: #fff; font-weight: 600; }
+.dr-disabled { opacity: 0.45; cursor: not-allowed; }
+.dr-soon { font-size: 0.65rem; border: 1px solid #5b6b82; border-radius: 0.6rem; padding: 0 0.4rem; }
+.dr-content { flex: 1; min-width: 0; }
+@media (max-width: 800px) {
+    .dr-shell { flex-direction: column; }
+    .dr-sidebar { width: 100%; }
+}

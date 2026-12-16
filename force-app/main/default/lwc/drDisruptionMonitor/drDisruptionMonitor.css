@@ -1,0 +1,17 @@
+.dr-page { padding: 1.25rem 1.5rem; }
+.dr-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+.dr-title { font-size: 1.4rem; font-weight: 700; color: #0b1f3a; margin: 0; }
+.dr-subtitle { color: #5b6b82; margin: 0.15rem 0 0; font-size: 0.8rem; }
+.dr-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; margin-bottom: 1rem; }
+.dr-card { background: #fff; border: 1px solid #dde3ec; border-radius: 0.5rem; padding: 0.75rem 1rem; }
+.dr-card-label { font-size: 0.75rem; color: #5b6b82; text-transform: uppercase; letter-spacing: 0.04em; }
+.dr-card-value { font-size: 1.6rem; font-weight: 700; color: #0b1f3a; }
+.dr-danger { color: #c23934; }
+.dr-filters { display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: 0.75rem; align-items: end; margin-bottom: 0.75rem; }
+.dr-table { position: relative; background: #fff; border: 1px solid #dde3ec; border-radius: 0.5rem; min-height: 8rem; }
+.dr-state { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; padding: 2.5rem 1rem; color: #5b6b82; }
+.dr-error { color: #c23934; }
+@media (max-width: 800px) {
+    .dr-cards { grid-template-columns: repeat(2, 1fr); }
+    .dr-filters { grid-template-columns: 1fr; }
+}

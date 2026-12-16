@@ -1,0 +1,25 @@
+<template>
+    <div class="dr-shell">
+        <nav class="dr-sidebar">
+            <div class="dr-brand">DisruptionRadar</div>
+            <ul class="dr-nav">
+                <template for:each={navItems} for:item="item">
+                    <li key={item.key}>
+                        <button class={item.cssClass} data-key={item.key} disabled={item.disabled} onclick={handleNav}>
+                            <span>{item.label}</span>
+                            <span lwc:if={item.disabled} class="dr-soon">Phase {item.phase}</span>
+                        </button>
+                    </li>
+                </template>
+            </ul>
+        </nav>
+        <main class="dr-content">
+            <template lwc:if={showMonitor}>
+                <c-dr-disruption-monitor onselect={handleSelect}></c-dr-disruption-monitor>
+            </template>
+            <template lwc:elseif={showDetail}>
+                <c-dr-disruption-detail record-id={selectedId} onback={handleBack}></c-dr-disruption-detail>
+            </template>
+        </main>
+    </div>
+</template>

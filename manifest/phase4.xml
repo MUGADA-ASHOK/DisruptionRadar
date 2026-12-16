@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <types><members>Integration_Log__c</members><members>DR_Config__mdt</members><name>CustomObject</name></types>
+    <types><members>DR_Config.Default</members><name>CustomMetadata</name></types>
+    <types><members>Run_Integrations</members><name>CustomPermission</name></types>
+    <types><members>USGS_External_Credential</members><name>ExternalCredential</name></types>
+    <types><members>USGS_Earthquake_Feed</members><name>NamedCredential</name></types>
+    <types><members>DisruptionRadar</members><name>CustomApplication</name></types>
+    <types><members>*</members><name>FlexiPage</name></types>
+    <types><members>*</members><name>CustomTab</name></types>
+    <types>
+        <members>DR_Admin</members><members>DR_Manager</members><members>DR_Planner</members>
+        <name>PermissionSet</name>
+    </types>
+    <version>68.0</version>
+</Package>
