@@ -1,0 +1,48 @@
+<template>
+    <div class="dr-panel">
+        <div class="dr-panel-head">
+            <div>
+                <div class="dr-panel-title">Supplier exposure</div>
+                <p class="dr-subtitle">Potential means near the event only. It does not mean the site is damaged.</p>
+            </div>
+            <lightning-button lwc:if={canRun} label="Run exposure analysis" icon-name="utility:search"
+                onclick={handleRun} disabled={running}></lightning-button>
+        </div>
+
+        <template lwc:if={isLoading}>
+            <div class="dr-state"><lightning-spinner alternative-text="Loading" size="small"></lightning-spinner></div>
+        </template>
+        <template lwc:elseif={errorMessage}>
+            <div class="dr-state dr-error">
+                <p>{errorMessage}</p>
+                <lightning-button label="Try again" onclick={loadData}></lightning-button>
+            </div>
+        </template>
+        <template lwc:elseif={isEmpty}>
+            <div class="dr-state"><p>No exposed sites yet. Run the exposure analysis to check every active supplier site.</p></div>
+        </template>
+        <template lwc:else>
+            <lightning-datatable key-field="id" data={rows} columns={columns}
+                hide-checkbox-column onrowaction={handleRowAction}></lightning-datatable>
+            <div class="dr-map"><lightning-map map-markers={markers} zoom-level="3"></lightning-map></div>
+        </template>
+    </div>
+
+    <template lwc:if={showNote}>
+        <section role="dialog" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header"><h2 class="slds-text-heading_medium">{noteTitle}</h2></header>
+                <div class="slds-modal__content slds-p-around_medium">
+                    <lightning-textarea label="Reason (required, at least 5 characters)" value={noteText}
+                        onchange={handleNoteChange} maxlength="255"></lightning-textarea>
+                </div>
+                <footer class="slds-modal__footer">
+                    <lightning-button label="Cancel" onclick={closeNote}></lightning-button>
+                    <lightning-button variant="brand" label="Save" onclick={saveNote} disabled={saving}
+                        class="slds-m-left_small"></lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

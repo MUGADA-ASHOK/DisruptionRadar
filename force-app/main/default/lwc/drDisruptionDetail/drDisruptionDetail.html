@@ -18,6 +18,8 @@
                     <div class="slds-col slds-size_1-of-1"><lightning-output-field field-name="Location_Description__c"></lightning-output-field></div>
                     <div class="slds-col slds-size_1-of-1"><lightning-output-field field-name="Source_URL__c"></lightning-output-field></div>
                     <div class="slds-col slds-size_1-of-1"><lightning-output-field field-name="External_Id__c"></lightning-output-field></div>
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2"><lightning-output-field field-name="Exposed_Site_Count__c"></lightning-output-field></div>
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2"><lightning-output-field field-name="Confirmed_Site_Count__c"></lightning-output-field></div>
                 </div>
             </lightning-record-view-form>
         </div>
@@ -38,7 +40,7 @@
 
         <div class="dr-panel">
             <div class="dr-panel-title">Supplier exposure and business impact</div>
-            <p class="dr-subtitle">These panels are built in Phase 5 and Phase 6. Nothing is calculated yet.</p>
+            <c-dr-exposure-panel record-id={recordId}></c-dr-exposure-panel>
         </div>
     </div>
 </template>
