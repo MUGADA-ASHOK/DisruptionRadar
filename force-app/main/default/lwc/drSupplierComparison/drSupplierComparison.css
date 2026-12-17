@@ -1,0 +1,17 @@
+.dr-view { padding: 1.25rem 1.5rem; }
+.dr-title { font-size: 1.4rem; font-weight: 700; color: #0b1f3a; margin: 0 0 0.25rem; }
+.dr-subtitle, .dr-note { color: #5b6b82; font-size: 0.8rem; margin: 0.25rem 0 0.75rem; }
+.dr-pickers { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 1rem; }
+.dr-state { position: relative; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; padding: 2rem; color: #5b6b82; }
+.dr-error { color: #c23934; }
+.dr-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; margin-bottom: 1rem; }
+.dr-card { background: #fff; border: 1px solid #dde3ec; border-radius: 0.5rem; padding: 0.75rem 1rem; }
+.dr-card-label { font-size: 0.75rem; color: #5b6b82; text-transform: uppercase; letter-spacing: 0.04em; }
+.dr-card-value { font-size: 1.5rem; font-weight: 700; color: #0b1f3a; }
+.dr-card-text { font-size: 1rem; font-weight: 600; color: #0b1f3a; }
+.dr-danger { color: #c23934; }
+.dr-panel { background: #fff; border: 1px solid #dde3ec; border-radius: 0.5rem; padding: 1rem 1.25rem; margin-bottom: 1rem; }
+.dr-panel-title { font-weight: 700; color: #0b1f3a; margin-bottom: 0.5rem; }
+.dr-good { border-left: 4px solid #2e844a; }
+.dr-bad { border-left: 4px solid #c23934; }
+@media (max-width: 800px) { .dr-cards, .dr-pickers { grid-template-columns: 1fr; } }

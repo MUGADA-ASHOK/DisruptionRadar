@@ -23,6 +23,9 @@
             <template lwc:elseif={showImpact}>
                 <div class="dr-view"><c-dr-impact-analysis></c-dr-impact-analysis></div>
             </template>
+            <template lwc:elseif={showComparison}>
+                <c-dr-supplier-comparison></c-dr-supplier-comparison>
+            </template>
         </main>
     </div>
 </template>

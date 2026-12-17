@@ -1,0 +1,68 @@
+<template>
+    <div class="dr-view">
+        <h1 class="dr-title">Supplier Comparison</h1>
+        <p class="dr-subtitle">Eligibility filters run first. Only suppliers that pass are scored. Every score can be recalculated from the figures shown.</p>
+
+        <div class="dr-pickers">
+            <lightning-combobox label="Disruption" value={selectedId} options={disruptionOptions}
+                placeholder="Choose a disruption that has a shortage" onchange={handleSelect}></lightning-combobox>
+            <lightning-combobox lwc:if={hasParts} label="Part" value={selectedPart} options={partOptions}
+                onchange={handlePart}></lightning-combobox>
+        </div>
+
+        <template lwc:if={isLoading}>
+            <div class="dr-state"><lightning-spinner alternative-text="Loading" size="small"></lightning-spinner></div>
+        </template>
+        <template lwc:elseif={errorMessage}>
+            <div class="dr-state dr-error"><p>{errorMessage}</p>
+                <lightning-button label="Try again" onclick={loadEvaluations}></lightning-button></div>
+        </template>
+        <template lwc:elseif={noShortage}>
+            <div class="dr-state"><p>This disruption has no part with a shortage, so nothing needs sourcing.</p></div>
+        </template>
+        <template lwc:elseif={current}>
+            <div class="dr-cards">
+                <div class="dr-card"><div class="dr-card-label">Part</div><div class="dr-card-text">{current.componentName}</div></div>
+                <div class="dr-card"><div class="dr-card-label">Shortage to source</div><div class="dr-card-value dr-danger">{shortageText}</div></div>
+                <div class="dr-card"><div class="dr-card-label">Needed by</div><div class="dr-card-text">{needDateText}</div></div>
+                <div class="dr-card"><div class="dr-card-label">Certification required</div><div class="dr-card-text">{current.requiredCertification}</div></div>
+            </div>
+
+            <template lwc:if={current.hasEligible}>
+                <div class="dr-panel dr-good">
+                    <div class="dr-panel-title">Recommendation</div>
+                    <p>{current.recommendation}</p>
+                </div>
+            </template>
+            <template lwc:else>
+                <div class="dr-panel dr-bad">
+                    <div class="dr-panel-title">No eligible alternative</div>
+                    <p>{current.message}</p>
+                </div>
+            </template>
+
+            <template lwc:if={current.hasEligible}>
+                <div class="dr-panel">
+                    <div class="dr-panel-title">Eligible suppliers, ranked</div>
+                    <p class="dr-note">Scores run from 0 to 100 on each criterion. Weights: {weightSummary}.</p>
+                    <lightning-datatable key-field="id" data={eligibleRows} columns={eligibleColumns} hide-checkbox-column></lightning-datatable>
+                </div>
+                <div class="dr-panel">
+                    <div class="dr-panel-title">Score breakdown for {topName}</div>
+                    <lightning-datatable key-field="criterion" data={topBreakdown} columns={breakdownColumns} hide-checkbox-column></lightning-datatable>
+                </div>
+            </template>
+
+            <div class="dr-panel">
+                <div class="dr-panel-title">Rejected suppliers</div>
+                <template lwc:if={hasRejected}>
+                    <lightning-datatable key-field="id" data={rejectedRows} columns={rejectedColumns} hide-checkbox-column></lightning-datatable>
+                </template>
+                <template lwc:else><p class="dr-note">No candidate was rejected.</p></template>
+            </div>
+        </template>
+        <template lwc:elseif={hasSelection}>
+            <div class="dr-state"><p>No evaluation yet.</p></div>
+        </template>
+    </div>
+</template>

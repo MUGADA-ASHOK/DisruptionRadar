@@ -6,4 +6,40 @@
         <field>Min_Magnitude__c</field>
         <value xsi:type="xsd:double">4.5</value>
     </values>
+    <values>
+        <field>Radius_Critical_Km__c</field>
+        <value xsi:type="xsd:double">1000.0</value>
+    </values>
+    <values>
+        <field>Radius_High_Km__c</field>
+        <value xsi:type="xsd:double">500.0</value>
+    </values>
+    <values>
+        <field>Radius_Low_Km__c</field>
+        <value xsi:type="xsd:double">100.0</value>
+    </values>
+    <values>
+        <field>Radius_Medium_Km__c</field>
+        <value xsi:type="xsd:double">250.0</value>
+    </values>
+    <values>
+        <field>Weight_Capacity__c</field>
+        <value xsi:type="xsd:double">25.0</value>
+    </values>
+    <values>
+        <field>Weight_Cost__c</field>
+        <value xsi:type="xsd:double">20.0</value>
+    </values>
+    <values>
+        <field>Weight_Geography__c</field>
+        <value xsi:type="xsd:double">10.0</value>
+    </values>
+    <values>
+        <field>Weight_Lead_Time__c</field>
+        <value xsi:type="xsd:double">20.0</value>
+    </values>
+    <values>
+        <field>Weight_Reliability__c</field>
+        <value xsi:type="xsd:double">25.0</value>
+    </values>
 </CustomMetadata>
