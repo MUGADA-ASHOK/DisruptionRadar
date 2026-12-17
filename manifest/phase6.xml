@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <types><members>Impact_Record__c</members><members>Impact_Order__c</members><members>Disruption_Event__c</members><name>CustomObject</name></types>
+    <types><members>*</members><name>CustomTab</name></types>
+    <types><members>DR_Admin</members><members>DR_Manager</members><members>DR_Planner</members><name>PermissionSet</name></types>
+    <version>68.0</version>
+</Package>

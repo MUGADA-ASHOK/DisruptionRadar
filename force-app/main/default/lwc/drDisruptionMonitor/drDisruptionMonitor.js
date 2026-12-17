@@ -1,3 +1,4 @@
+import CURRENCY from '@salesforce/i18n/currency';
 import { LightningElement, wire } from 'lwc';
 import { ShowToastEvent } from 'lightning/platformShowToastEvent';
 import { getObjectInfo, getPicklistValues } from 'lightning/uiObjectInfoApi';
@@ -26,6 +27,8 @@ const COLUMNS = [
     { label: 'Source', fieldName: 'Source__c', initialWidth: 90 },
     { label: 'Event time', fieldName: 'Event_Time__c', type: 'date',
       typeAttributes: { year: 'numeric', month: 'short', day: '2-digit', hour: '2-digit', minute: '2-digit' } },
+      { label: 'Exposed sites', fieldName: 'Exposed_Site_Count__c', type: 'number', initialWidth: 110 },
+    { label: 'Revenue at risk', fieldName: 'Revenue_At_Risk__c', type: 'currency',typeAttributes: { currencyCode: CURRENCY }, initialWidth: 140 },
     { label: 'Location', fieldName: 'Location_Description__c', wrapText: true }
 ];
 

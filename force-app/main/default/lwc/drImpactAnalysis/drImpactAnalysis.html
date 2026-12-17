@@ -1,0 +1,80 @@
+<template>
+    <div class="dr-wrap">
+        <template lwc:if={showHeader}>
+            <h1 class="dr-title">Impact Analysis</h1>
+            <p class="dr-subtitle">Every number is calculated by Apex from stock, purchase orders and customer orders. Nothing is estimated.</p>
+            <div class="dr-picker">
+                <lightning-combobox label="Disruption" value={selectedId} options={disruptionOptions}
+                    placeholder="Choose a disruption that has exposure records" onchange={handleSelect}></lightning-combobox>
+            </div>
+        </template>
+        <template lwc:else>
+            <div class="dr-section-title">Business impact</div>
+        </template>
+
+        <template lwc:if={hasSelection}>
+            <div class="dr-toolbar">
+                <lightning-input type="checkbox" label="Count confirmed sites only" checked={confirmedOnly}
+                    onchange={handleScope}></lightning-input>
+                <lightning-button lwc:if={canRun} variant="brand" label="Run impact analysis" icon-name="utility:refresh"
+                    onclick={handleRun} disabled={running}></lightning-button>
+            </div>
+
+            <template lwc:if={isLoading}>
+                <div class="dr-state"><lightning-spinner alternative-text="Loading" size="small"></lightning-spinner></div>
+            </template>
+            <template lwc:elseif={errorMessage}>
+                <div class="dr-state dr-error"><p>{errorMessage}</p>
+                    <lightning-button label="Try again" onclick={loadAll}></lightning-button></div>
+            </template>
+            <template lwc:elseif={isEmpty}>
+                <div class="dr-state"><p>No impact results yet. Make sure exposure records exist, then run the impact analysis.</p></div>
+            </template>
+            <template lwc:else>
+                <p class="dr-note">Scope: {scopeText}. Last calculated {calculatedText}.</p>
+                <div class="dr-cards">
+                    <div class="dr-card"><div class="dr-card-label">Parts impacted</div><div class="dr-card-value">{partCount}</div></div>
+                    <div class="dr-card"><div class="dr-card-label">Parts short</div><div class="dr-card-value dr-danger">{shortageCount}</div></div>
+                    <div class="dr-card"><div class="dr-card-label">Orders affected</div><div class="dr-card-value">{orderCount}</div></div>
+                    <div class="dr-card"><div class="dr-card-label">Revenue at risk</div><div class="dr-card-value dr-danger">{revenueText}</div></div>
+                </div>
+                <p class="dr-note">Revenue at risk counts each order once. Do not add up the revenue column of the parts table, because one order can be short in more than one part.</p>
+
+                <template lwc:if={hasBars}>
+                    <div class="dr-panel">
+                        <div class="dr-panel-title">Shortage by part (units)</div>
+                        <template for:each={bars} for:item="bar">
+                            <div key={bar.id} class="dr-bar-row">
+                                <span class="dr-bar-label">{bar.label}</span>
+                                <span class="dr-bar-track"><span class="dr-bar-fill" style={bar.style}></span></span>
+                                <span class="dr-bar-value">{bar.value}</span>
+                            </div>
+                        </template>
+                    </div>
+                </template>
+
+                <div class="dr-panel">
+                    <div class="dr-panel-title">Parts</div>
+                    <lightning-datatable key-field="id" data={parts} columns={partColumns} hide-checkbox-column></lightning-datatable>
+                </div>
+                <div class="dr-panel">
+                    <div class="dr-panel-title">Affected customer orders</div>
+                    <template lwc:if={hasOrders}>
+                        <lightning-datatable key-field="id" data={orders} columns={orderColumns} hide-checkbox-column></lightning-datatable>
+                    </template>
+                    <template lwc:else><p class="dr-note">No open order is short in any impacted part.</p></template>
+                </div>
+                <div class="dr-panel">
+                    <div class="dr-panel-title">Purchase orders at risk (from exposed sites)</div>
+                    <template lwc:if={hasPos}>
+                        <lightning-datatable key-field="id" data={pos} columns={poColumns} hide-checkbox-column></lightning-datatable>
+                    </template>
+                    <template lwc:else><p class="dr-note">No open or shipped purchase order comes from an exposed site.</p></template>
+                </div>
+            </template>
+        </template>
+        <template lwc:elseif={showHeader}>
+            <p class="dr-note">Choose a disruption to see its impact.</p>
+        </template>
+    </div>
+</template>

@@ -7,7 +7,7 @@ const NAV = [
     { key: 'disruptions', label: 'Disruption Monitoring', view: true },
     { key: 'suppliers', label: 'Suppliers', object: 'Account' },
     { key: 'components', label: 'Components & Inventory', object: 'Component__c' },
-    { key: 'impact', label: 'Impact Analysis', phase: 6 },
+    { key: 'impact', label: 'Impact Analysis', view: true },
     { key: 'comparison', label: 'Supplier Comparison', phase: 7 },
     { key: 'proposals', label: 'Response Proposals', phase: 8 },
     { key: 'approvals', label: 'Approval Center', phase: 9 },
@@ -34,6 +34,7 @@ export default class DrAppShell extends NavigationMixin(LightningElement) {
 
     get showMonitor() { return this.activeKey === 'disruptions' && !this.selectedId; }
     get showDetail() { return this.activeKey === 'disruptions' && !!this.selectedId; }
+    get showImpact() { return this.activeKey === 'impact'; }
 
     handleNav(event) {
         const item = NAV.find((n) => n.key === event.currentTarget.dataset.key);

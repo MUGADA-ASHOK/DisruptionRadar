@@ -20,6 +20,9 @@
             <template lwc:elseif={showDetail}>
                 <c-dr-disruption-detail record-id={selectedId} onback={handleBack}></c-dr-disruption-detail>
             </template>
+            <template lwc:elseif={showImpact}>
+                <div class="dr-view"><c-dr-impact-analysis></c-dr-impact-analysis></div>
+            </template>
         </main>
     </div>
 </template>

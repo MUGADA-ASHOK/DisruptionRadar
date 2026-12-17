@@ -6,7 +6,7 @@ public with sharing class DisruptionController {
     public static List<Disruption_Event__c> getDisruptions(String searchTerm, String severity, String status) {
         try {
             String soql = 'SELECT Id, Name, Event_Type__c, Severity__c, Magnitude__c, Status__c, Source__c, '
-                + 'Event_Time__c, Location_Description__c FROM Disruption_Event__c WHERE Id != null';
+                + 'Event_Time__c, Location_Description__c , Exposed_Site_Count__c, Revenue_At_Risk__c FROM Disruption_Event__c WHERE Id != null';
             Map<String, Object> binds = new Map<String, Object>();
             if (String.isNotBlank(searchTerm)) {
                 soql += ' AND (Name LIKE :likeTerm OR Location_Description__c LIKE :likeTerm)';
