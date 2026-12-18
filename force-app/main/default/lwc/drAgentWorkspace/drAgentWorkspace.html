@@ -1,0 +1,16 @@
+<template>
+    <div class="dr-view">
+        <h1 class="dr-title">Agentforce Workspace</h1>
+        <p class="dr-subtitle">Open the Agentforce panel from the header and ask the DisruptionRadar Agent. It explains results calculated by Apex. It cannot approve or execute anything.</p>
+        <div class="dr-cards">
+            <div class="dr-card"><div class="dr-card-label">Monitor</div><p>Investigates a disruption and its exposed sites.</p><p class="dr-note">Try: Investigate TEST A High Hsinchu.</p></div>
+            <div class="dr-card"><div class="dr-card-label">Impact</div><p>Explains shortages, affected orders and revenue at risk.</p><p class="dr-note">Try: What is the impact of TEST A?</p></div>
+            <div class="dr-card"><div class="dr-card-label">Sourcing</div><p>Compares suppliers and prepares Draft proposals.</p><p class="dr-note">Try: Compare suppliers for C-100 in TEST A.</p></div>
+        </div>
+        <div class="dr-panel">
+            <div class="dr-panel-title">What the agent can never do</div>
+            <p class="dr-note">Approve, reject, request changes or execute a proposal. Override a supplier eligibility result. Calculate business figures by itself. Those actions belong to authorised people, enforced by Apex.</p>
+        </div>
+        <c-dr-audit-timeline></c-dr-audit-timeline>
+    </div>
+</template>
