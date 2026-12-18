@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Confirmed_Site_Count__c</fullName>
+    <label>Confirmed Site Count</label>
+    <summaryFilterItems>
+        <field>Exposure_Record__c.Exposure_Status__c</field>
+        <operation>equals</operation>
+        <value>Confirmed Disruption</value>
+    </summaryFilterItems>
+    <summaryForeignKey>Exposure_Record__c.Disruption_Event__c</summaryForeignKey>
+    <summaryOperation>count</summaryOperation>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>
