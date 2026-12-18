@@ -1,0 +1,4 @@
+.dr-view{padding:1.25rem 1.5rem}
+.dr-title{font-size:1.4rem;font-weight:700;color:#0b1f3a} 
+.dr-toolbar{display:flex;gap:0.75rem;align-items:flex-end;margin-bottom:0.75rem} 
+.dr-actions{display:flex;flex-wrap:wrap;gap:0.5rem;align-items:flex-end;margin-top:0.75rem}

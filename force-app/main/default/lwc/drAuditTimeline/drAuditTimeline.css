@@ -1,0 +1,7 @@
+.tl { list-style: none; margin: 0; padding: 0 0 0 0.5rem; border-left: 2px solid #dde3ec; }
+.tl-item { display: flex; gap: 0.75rem; margin: 0 0 1rem -0.85rem; }
+.tl-dot { width: 0.75rem; height: 0.75rem; border-radius: 50%; margin-top: 0.3rem; flex-shrink: 0; }
+.tl-blue { background: #1b96ff; } .tl-green { background: #2e844a; } .tl-red { background: #c23934; }
+.tl-title { font-weight: 600; color: #0b1f3a; }
+.tl-meta { color: #5b6b82; font-size: 0.75rem; font-weight: 400; }
+.tl-comment { font-size: 0.85rem; margin-top: 0.15rem; }

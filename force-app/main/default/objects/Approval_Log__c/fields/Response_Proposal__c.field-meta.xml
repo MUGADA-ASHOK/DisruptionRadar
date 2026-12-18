@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Response_Proposal__c</fullName>
+    <deleteConstraint>Cascade</deleteConstraint>
+    <label>Response Proposal</label>
+    <referenceTo>Response_Proposal__c</referenceTo>
+    <relationshipLabel>Approval Logs</relationshipLabel>
+    <relationshipName>Approval_Logs</relationshipName>
+    <required>true</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

@@ -97,4 +97,20 @@ public class DrTestData {
         insert r;
         return r;
     }
+        /** Exposed site, a part short by (orderQty minus 1200), one eligible alternative, impact already calculated. */
+    public static Disruption_Event__c proposalScenario(Decimal orderQty) {
+        Account exposedSupplier = supplier('Exposed supplier', 90, 'Active');
+        Supplier_Site__c exposedSite = site(exposedSupplier, 'Exposed site', 24.8, 120.9, 'Active');
+        Component__c part = component('Part P', 'None');
+        supplierComponent(exposedSite, part, 5000, 4, 14);
+        Disruption_Event__c ev = disruption(24.8, 120.9, 'High');
+        exposure(ev, exposedSite, 'Potential Exposure');
+        inventory(part, 1200, 0);
+        orderLine(order('CO-PR', 12, 100000), part, orderQty);
+        Account altSupplier = supplier('Alt supplier', 90, 'Active');
+        Supplier_Site__c altSite = site(altSupplier, 'Alt site', 35, 136, 'Active');
+        supplierComponent(altSite, part, 3000, 5, 10);
+        ImpactService.analyze(ev.Id, false);
+        return ev;
+    }
 }

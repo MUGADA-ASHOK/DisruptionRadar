@@ -1,0 +1,18 @@
+<template>
+    <div class="dr-panel">
+        <div class="dr-panel-title">Audit timeline</div>
+        <template lwc:if={isEmpty}><p class="dr-note">No audit entries yet.</p></template>
+        <ul class="tl">
+            <template for:each={entries} for:item="e">
+                <li key={e.id} class="tl-item">
+                    <span class={e.dot}></span>
+                    <div>
+                        <div class="tl-title">{e.action} <span class="tl-meta">{e.proposal}</span></div>
+                        <div class="tl-meta">{e.actor}, {e.when}{e.move}</div>
+                        <div lwc:if={e.comment} class="tl-comment">{e.comment}</div>
+                    </div>
+                </li>
+            </template>
+        </ul>
+    </div>
+</template>

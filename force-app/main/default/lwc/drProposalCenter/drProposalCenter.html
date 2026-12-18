@@ -1,0 +1,46 @@
+<template>
+    <div class="dr-view">
+        <h1 class="dr-title">{title}</h1>
+        <p class="dr-subtitle">Every change here is checked and recorded on the server. Buttons only appear for users who hold the permission.</p>
+
+        <template lwc:if={isProposalsMode}>
+            <div class="dr-toolbar">
+                <lightning-combobox label="Disruption" value={eventId} options={eventOptions}
+                    placeholder="Disruption with a shortage" onchange={handleEvent}></lightning-combobox>
+                <lightning-button lwc:if={canPrepare} variant="brand" label="Prepare proposal" onclick={handleGenerate}
+                    disabled={busy}></lightning-button>
+            </div>
+        </template>
+
+        <template lwc:if={isEmpty}><div class="dr-state"><p>No proposals to show.</p></div></template>
+        <template lwc:else>
+            <div class="dr-panel">
+                <lightning-datatable key-field="id" data={rows} columns={columns} max-row-selection="1"
+                    selected-rows={selectedRows} onrowselection={handleSelect}></lightning-datatable>
+            </div>
+        </template>
+
+        <template lwc:if={selected}>
+            <div class="dr-panel">
+                <div class="dr-panel-title">{selected.name}: {selected.status}</div>
+                <p class="dr-note">{selected.summary}</p>
+                <p class="dr-note">{selected.message}</p>
+                <lightning-datatable key-field="id" data={lines} columns={lineColumns} hide-checkbox-column></lightning-datatable>
+
+                <div class="dr-actions">
+                    <lightning-button lwc:if={showSubmit} label="Submit for approval" onclick={handleSubmit} disabled={busy}></lightning-button>
+                    <template lwc:if={showDecide}>
+                        <lightning-textarea label="Comment (required to reject or request changes)" value={comment}
+                            onchange={handleComment} maxlength="255"></lightning-textarea>
+                        <lightning-button variant="success" label="Approve" data-decision="Approved" onclick={handleDecide} disabled={busy}></lightning-button>
+                        <lightning-button label="Request changes" data-decision="Requires Changes" onclick={handleDecide} disabled={busy}></lightning-button>
+                        <lightning-button variant="destructive" label="Reject" data-decision="Rejected" onclick={handleDecide} disabled={busy}></lightning-button>
+                    </template>
+                    <lightning-button lwc:if={showExecute} variant="brand" label="Execute (creates purchase orders)"
+                        onclick={handleExecute} disabled={busy}></lightning-button>
+                </div>
+            </div>
+            <c-dr-audit-timeline proposal-id={selected.id}></c-dr-audit-timeline>
+        </template>
+    </div>
+</template>

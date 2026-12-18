@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Action__c</fullName>
+    <label>Action</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Generated</fullName>
+                <default>false</default>
+                <label>Generated</label>
+            </value>
+            <value>
+                <fullName>Submitted</fullName>
+                <default>false</default>
+                <label>Submitted</label>
+            </value>
+            <value>
+                <fullName>Validated</fullName>
+                <default>false</default>
+                <label>Validated</label>
+            </value>
+            <value>
+                <fullName>Validation Failed</fullName>
+                <default>false</default>
+                <label>Validation Failed</label>
+            </value>
+            <value>
+                <fullName>Approved</fullName>
+                <default>false</default>
+                <label>Approved</label>
+            </value>
+            <value>
+                <fullName>Rejected</fullName>
+                <default>false</default>
+                <label>Rejected</label>
+            </value>
+            <value>
+                <fullName>Changes Requested</fullName>
+                <default>false</default>
+                <label>Changes Requested</label>
+            </value>
+            <value>
+                <fullName>Execution Started</fullName>
+                <default>false</default>
+                <label>Execution Started</label>
+            </value>
+            <value>
+                <fullName>Executed</fullName>
+                <default>false</default>
+                <label>Executed</label>
+            </value>
+            <value>
+                <fullName>Execution Failed</fullName>
+                <default>false</default>
+                <label>Execution Failed</label>
+            </value>
+            <value>
+                <fullName>Blocked Attempt</fullName>
+                <default>false</default>
+                <label>Blocked Attempt</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>
