@@ -1,0 +1,22 @@
+<template>
+    <div class="dr-view">
+        <h1 class="dr-title">Command Center</h1>
+        <p class="dr-subtitle">Live from Salesforce records. Revenue at risk counts each customer order once across all open disruptions.</p>
+        <template lwc:if={error}><div class="dr-state dr-error"><p>{error}</p></div></template>
+        <template lwc:elseif={m}>
+            <div class="dr-cards">
+                <div class="dr-card"><div class="dr-card-label">Open disruptions</div><div class="dr-card-value">{m.openDisruptions}</div></div>
+                <div class="dr-card"><div class="dr-card-label">Exposed sites</div><div class="dr-card-value">{m.exposedSites}</div></div>
+                <div class="dr-card"><div class="dr-card-label">Revenue at risk</div><div class="dr-card-value dr-danger">{revenueText}</div></div>
+                <div class="dr-card"><div class="dr-card-label">Pending approvals</div><div class="dr-card-value">{m.pendingApprovals}</div></div>
+            </div>
+            <p class="dr-note">{m.approvedAwaitingExecution} approved and waiting for execution. {m.executed} executed.</p>
+            <div class="dr-panel"><div class="dr-panel-title">Latest disruptions</div>
+                <lightning-datatable key-field="id" data={recent} columns={recentColumns} hide-checkbox-column></lightning-datatable></div>
+            <div class="dr-panel"><div class="dr-panel-title">Waiting for approval</div>
+                <template lwc:if={hasPending}><lightning-datatable key-field="id" data={pending} columns={pendingColumns} hide-checkbox-column></lightning-datatable></template>
+                <template lwc:else><p class="dr-note">Nothing is waiting for approval.</p></template></div>
+        </template>
+        <template lwc:else><div class="dr-state"><lightning-spinner alternative-text="Loading" size="small"></lightning-spinner></div></template>
+    </div>
+</template>

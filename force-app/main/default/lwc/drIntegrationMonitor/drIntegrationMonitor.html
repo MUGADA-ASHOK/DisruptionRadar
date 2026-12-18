@@ -1,0 +1,16 @@
+<template>
+    <div class="dr-view">
+        <h1 class="dr-title">Integration Monitoring</h1>
+        <p class="dr-subtitle">USGS earthquake feed runs. Figures cover the last 50 runs.</p>
+        <template lwc:if={error}><div class="dr-state dr-error"><p>{error}</p></div></template>
+        <template lwc:else>
+            <div class="dr-cards">
+                <div class="dr-card"><div class="dr-card-label">Last run</div><div class="dr-card-value">{lastStatus}</div></div>
+                <div class="dr-card"><div class="dr-card-label">Success rate</div><div class="dr-card-value">{successRate}</div></div>
+                <div class="dr-card"><div class="dr-card-label">Events created</div><div class="dr-card-value">{created}</div></div>
+                <div class="dr-card"><div class="dr-card-label">Failed runs</div><div class="dr-card-value dr-danger">{failed}</div></div>
+            </div>
+            <div class="dr-panel"><lightning-datatable key-field="id" data={rows} columns={columns} hide-checkbox-column></lightning-datatable></div>
+        </template>
+    </div>
+</template>

@@ -14,18 +14,16 @@
             </ul>
         </nav>
         <main class="dr-content">
-            <template lwc:if={showMonitor}>
-                <c-dr-disruption-monitor onselect={handleSelect}></c-dr-disruption-monitor>
-            </template>
-            <template lwc:elseif={showDetail}>
-                <c-dr-disruption-detail record-id={selectedId} onback={handleBack}></c-dr-disruption-detail>
-            </template>
-            <template lwc:elseif={showImpact}>
-                <div class="dr-view"><c-dr-impact-analysis></c-dr-impact-analysis></div>
-            </template>
-            <template lwc:elseif={showComparison}>
-                <c-dr-supplier-comparison></c-dr-supplier-comparison>
-            </template>
+            <template lwc:if={showCommand}><c-dr-command-center></c-dr-command-center></template>
+            <template lwc:elseif={showMonitor}><c-dr-disruption-monitor onselect={handleSelect}></c-dr-disruption-monitor></template>
+            <template lwc:elseif={showDetail}><c-dr-disruption-detail record-id={selectedId} onback={handleBack}></c-dr-disruption-detail></template>
+            <template lwc:elseif={showImpact}><div class="dr-view"><c-dr-impact-analysis></c-dr-impact-analysis></div></template>
+            <template lwc:elseif={showComparison}><c-dr-supplier-comparison></c-dr-supplier-comparison></template>
+            <template lwc:elseif={showProposals}><c-dr-proposal-center mode="proposals"></c-dr-proposal-center></template>
+            <template lwc:elseif={showApprovals}><c-dr-proposal-center mode="approvals"></c-dr-proposal-center></template>
+            <template lwc:elseif={showAgent}><c-dr-agent-workspace></c-dr-agent-workspace></template>
+            <template lwc:elseif={showAudit}><div class="dr-view"><c-dr-audit-timeline></c-dr-audit-timeline></div></template>
+            <template lwc:elseif={showIntegrations}><c-dr-integration-monitor></c-dr-integration-monitor></template>
         </main>
     </div>
 </template>

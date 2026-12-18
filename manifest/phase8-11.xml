@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <types>
+        <members>Response_Proposal__c</members>
+        <members>Response_Proposal_Line__c</members>
+        <members>Approval_Log__c</members>
+        <members>Disruption_Event__c</members>
+        <members>Exposure_Record__c</members>
+        <members>Impact_Record__c</members>
+        <members>Impact_Order__c</members>
+        <name>CustomObject</name>
+    </types>
+    <types>
+        <members>Approve_Proposals</members>
+        <members>Execute_Proposals</members>
+        <members>Run_Analysis</members>
+        <members>Confirm_Disruption</members>
+        <members>Run_Integrations</members>
+        <name>CustomPermission</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>CustomTab</name>
+    </types>
+    <types>
+        <members>DR_Admin</members>
+        <members>DR_Manager</members>
+        <members>DR_Planner</members>
+        <members>DR_Agent</members>
+        <name>PermissionSet</name>
+    </types>
+    <version>68.0</version>
+</Package>
